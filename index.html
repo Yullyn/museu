@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Museu Virtual de Tecnologias Antigas
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+   :root {
+  transition: background-color 0.5s ease, color 0.5s ease;
+  --bg: radial-gradient(circle at top, #f0f4f8, #e2e8f0);
+  --text: #1f2937;
+  --card-bg: #ffffff;
+  --accent: #2563eb;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --hero-text: #ffffff; /* Cor mais escura no modo claro */
+}
+
+body.dark {
+  --bg: radial-gradient(circle at top, #0f172a, #1e293b);
+  --text: #e2e8f0;
+  --card-bg: #1e293b;
+  --accent: #60a5fa;
+  --shadow: rgba(255, 255, 255, 0.05);
+  --hero-text: #ffffff; /* Cor branca no modo escuro */
+}
+
+    body.dark {
+      --bg: radial-gradient(circle at top, #0f172a, #1e293b);
+      --text: #e2e8f0;
+      --card-bg: #1e293b;
+      --accent: #60a5fa;
+      --shadow: rgba(255, 255, 255, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(120deg, #0f172a, #1e3a8a);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    nav ul {
+      margin-top: 20px;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      padding: 10px 20px;
+      background: var(--accent);
+      border-radius: 25px;
+      font-weight: 600;
+      color: white;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    nav ul li a:hover {
+      background: #1d4ed8;
+      transform: translateY(-3px);
+    }
+
+    #hero {
+      background-image: url('https://images.unsplash.com/photo-1581093588401-7000c9df1fd7?auto=format&fit=crop&w=1500&q=80');
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      color: white;
+      padding: 140px 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    #hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    #hero h2, #hero p {
+      position: relative;
+      z-index: 1;
+    }
+
+    #hero h2 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  font-weight: 800;
+  color: var(--hero-text); /* Define cor adaptável ao tema */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6); /* Sombra para contraste */
+}
+
+    #hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: auto;
+      color: #e2e8f0;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+      animation: fadeIn 1s ease both;
+    }
+
+    section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      border-left: 6px solid var(--accent);
+      padding-left: 15px;
+      color: var(--text);
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    .item {
+      background: var(--card-bg);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px var(--shadow);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .item h3 {
+      font-size: 1.25rem;
+      margin: 15px;
+    }
+
+    .item p {
+      font-size: 1rem;
+      margin: 0 15px 20px;
+      color: var(--text);
+    }
+
+    #contato p {
+      font-size: 1.1rem;
+      max-width: 800px;
+    }
+
+    footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.95rem;
+    }
+
+    .dark-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--accent);
+      border: none;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+
+    .dark-toggle i {
+      margin-right: 6px;
+    }
+
+    #topBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: none;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 999;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      #hero h2 {
+        font-size: 2rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet"/>
+  <style>
+   .filtro-btn {
+  padding: 10px 18px;
+  margin: 0 10px 10px;
+  border: none;
+  border-radius: 25px;
+  background-color: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.filtro-btn:hover {
+  background-color: #1d4ed8;
+  transform: scale(1.05);
+}
+.galeria .item {
+  display: block;
+}
+  </style>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js">
+  </script>
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+      AOS.init();
+    });
+  </script>
+  <script>
+   // Scroll suave
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth"
+          });
+        });
+      });
+    });
+  </script>
+ </head>
+ <body>
+  <script>
+   document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("toggle-theme");
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+const icon = document.getElementById("darkIcon");
+if (icon) {
+  icon.classList.toggle("fa-moon");
+  icon.classList.toggle("fa-sun");
+}
+
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    });
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+  });
+  </script>
+  <button class="dark-toggle" onclick="toggleDark()" style="border: 2px dashed white;">
+   <i class="fas fa-moon" id="darkIcon">
+   </i>
+   Modo Escuro
+  </button>
+  <header>
+   <h1>
+    Museu Virtual de Tecnologias Antigas
+   </h1>
+   <nav>
+    <ul>
+     <li>
+      <a href="#sobre">
+       Sobre
+      </a>
+     </li>
+     <li>
+      <a href="#acervo">
+       Acervo
+      </a>
+     </li>
+     <li>
+      <a href="#contato">
+       Contato
+      </a>
+     </li>
+    </ul>
+   </nav>
+  </header>
+  <section id="hero" style="background-image: url('hero.jpg'); background-size: cover; background-position: center; transition: background-color 0.5s ease;;">
+   <h2>
+    Preservando a hist&oacute;ria da inform&aacute;tica
+   </h2>
+   <p>
+    Uma jornada visual pela evolu&ccedil;&atilde;o dos equipamentos que marcaram gera&ccedil;&otilde;es e transformaram o mundo digital.
+   </p>
+  </section>
+  <section id="sobre">
+   <h2>
+    Sobre o Museu
+   </h2>
+   <p>
+    O Museu Virtual de Tecnologias Antigas é uma iniciativa de cunho educacional, cultural e histórico, comprometida com a preservação da memória tecnológica e a valorização dos avanços computacionais que moldaram as últimas décadas. Voltado especialmente à comunidade acadêmica e ao público em geral, o projeto busca reunir, catalogar e expor digitalmente uma variedade de equipamentos e componentes históricos da computação, como disquetes, processadores, placas-mãe, periféricos e sistemas de armazenamento obsoletos.
+    Além de promover o acesso democrático ao conhecimento técnico e histórico, o museu se propõe a ser uma ferramenta pedagógica complementar, sobretudo para os estudantes do campus mossoroense, estimulando o aprendizado crítico sobre a evolução das tecnologias digitais e seu impacto social, econômico e científico. Por meio dessa plataforma, o visitante pode compreender como os dispositivos do passado influenciaram as tecnologias atuais e como o legado da computação contribui para o desenvolvimento contínuo da sociedade da informação.
+  </p>
+  </section>
+  <section id="acervo">
+   <div id="filtros" style="text-align: center; margin-bottom: 40px;">
+    <button class="filtro-btn" data-filtro="Todos">
+     Todos
+    </button>
+    <button class="filtro-btn" data-filtro="Mem&oacute;rias-RAM">
+     Mem&oacute;rias RAM
+    </button>
+    <button class="filtro-btn" data-filtro="Placas-m&atilde;e">
+     Placas-m&atilde;e
+    </button>
+    <button class="filtro-btn" data-filtro="Placas-de-v&iacute;deo-e-expans&atilde;o">
+     Placas de v&iacute;deo e expans&atilde;o
+    </button>
+    <button class="filtro-btn" data-filtro="Fontes-e-Nobreaks">
+     Fontes e Nobreaks
+    </button>
+   </div>
+   <h2>
+    Acervo
+   </h2>
+   <div class="galeria">
+    <h3 style="grid-column: 1 / -1; font-size: 1.5rem; margin-top: 50px; color: var(--accent);">
+     Mem&oacute;rias RAM
+    </h3>
+    <div class="item" data-aos="fade-up" data-categoria="Mem&oacute;rias-RAM" style="; visibility: visible; opacity: 1; transition: opacity 0.6s ease-in-out;">
+     <a class="glightbox" data-gallery="Micron EDO RAM 32MB" href="MT4LDT832UG-6.jpg">
+      <img alt="Micron EDO RAM 32MB" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="MT4LDT832UG-6.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <a class="glightbox" data-gallery="Micron EDO RAM 32MB" href="MT4LDT832UG-6S.jpg">
+      <img alt="Micron EDO RAM 32MB" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="MT4LDT832UG-6S.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <h3>
+      Micron EDO RAM 32MB
+     </h3>
+     <p>
+      M&oacute;dulo de mem&oacute;ria EDO RAM com dois lados distintos, utilizado entre 1995 e 1998.
+     </p>
+    </div>
+    <h3 style="grid-column: 1 / -1; font-size: 1.5rem; margin-top: 50px; color: var(--accent);">
+     Placas-m&atilde;e
+    </h3>
+    <div class="item" data-aos="fade-up" data-categoria="Placas-m&atilde;e" style="; visibility: visible; opacity: 1; transition: opacity 0.6s ease-in-out;">
+     <a class="glightbox" data-gallery="Placa-m&atilde;e Soyo SY-6VCA" href="MS - 61.jpg">
+      <img alt="Placa-m&atilde;e Soyo SY-6VCA" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="MS - 61.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <h3>
+      Placa-m&atilde;e Soyo SY-6VCA
+     </h3>
+     <p>
+      Compat&iacute;vel com Pentium III, popular no final dos anos 90.
+     </p>
+    </div>
+    <div class="item" data-aos="fade-up" data-categoria="Placas-m&atilde;e" style="; visibility: visible; opacity: 1; transition: opacity 0.6s ease-in-out;">
+     <a class="glightbox" data-gallery="Placa-m&atilde;e TXPro-II" href="TXPro-II.jpg">
+      <img alt="Placa-m&atilde;e TXPro-II" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="TXPro-II.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <a class="glightbox" data-gallery="Placa-m&atilde;e TXPro-II" href="TXPro-II 2.jpg">
+      <img alt="Placa-m&atilde;e TXPro-II" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="TXPro-II 2.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <h3>
+      Placa-m&atilde;e TXPro-II
+     </h3>
+     <p>
+      Placa com slots ISA/PCI, usada com CPUs Socket 7 como Pentium MMX e AMD K6.
+     </p>
+    </div>
+    <h3 style="grid-column: 1 / -1; font-size: 1.5rem; margin-top: 50px; color: var(--accent);">
+     Placas de v&iacute;deo e expans&atilde;o
+    </h3>
+    <div class="item" data-aos="fade-up" data-categoria="Placas-de-v&iacute;deo-e-expans&atilde;o" style="; visibility: visible; opacity: 1; transition: opacity 0.6s ease-in-out;">
+     <a class="glightbox" data-gallery="Placa de V&iacute;deo S3 Trio64" href="S3 Trio3264.jpg">
+      <img alt="Placa de V&iacute;deo S3 Trio64" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="S3 Trio3264.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <h3>
+      Placa de V&iacute;deo S3 Trio64
+     </h3>
+     <p>
+      Placa gr&aacute;fica PCI dos anos 90, com desempenho SVGA.
+     </p>
+    </div>
+    <div class="item" data-aos="fade-up" data-categoria="Placas-de-v&iacute;deo-e-expans&atilde;o" style="; visibility: visible; opacity: 1; transition: opacity 0.6s ease-in-out;">
+     <a class="glightbox" data-gallery="Placa Serial/Paralela YLMQ V1.3" href="YLMQ V1.3.jpg">
+      <img alt="Placa Serial/Paralela YLMQ V1.3" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="YLMQ V1.3.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <a class="glightbox" data-gallery="Placa Serial/Paralela YLMQ V1.3" href="YLMQ V1.3 foto 2.jpg">
+      <img alt="Placa Serial/Paralela YLMQ V1.3" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="YLMQ V1.3 foto 2.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <h3>
+      Placa Serial/Paralela YLMQ V1.3
+     </h3>
+     <p>
+      Expans&atilde;o ISA para portas COM e LPT.
+     </p>
+    </div>
+    <h3 style="grid-column: 1 / -1; font-size: 1.5rem; margin-top: 50px; color: var(--accent);">
+     Fontes, Nobreaks e Notebooks
+    </h3>
+    <div class="item" data-aos="fade-up" data-categoria="Fontes-e-Nobreaks" style="; visibility: visible; opacity: 1; transition: opacity 0.6s ease-in-out;">
+     <a class="glightbox" data-gallery="Nobreak Force Line 650VA" href="UPS - 650.jpg">
+      <img alt="Nobreak Force Line 650VA" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="UPS - 650.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <h3>
+      Nobreak Force Line 650VA
+     </h3>
+     <p>
+      Mantinha o computador ligado em caso de quedas de energia.
+     </p>
+    </div>
+    <div class="item" data-aos="fade-up" data-categoria="Fontes-e-Nobreaks" style="; visibility: visible; opacity: 1; transition: opacity 0.6s ease-in-out;">
+     <a class="glightbox" data-gallery="Notebook Compaq Evo N1020v" href="compaq evo n1020v.jpg">
+      <img alt="Notebook Compaq Evo N1020v" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="compaq evo n1020v.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <a class="glightbox" data-gallery="Notebook Compaq Evo N1020v" href="compaq 2.jpg">
+      <img alt="Notebook Compaq Evo N1020v" onmouseout="this.style.transform='scale(1)'" onmouseover="this.style.transform='scale(1.05)'" src="compaq 2.jpg" style="margin-bottom: 10px; border-radius: 10px; transition: transform 0.3s ease;"/>
+     </a>
+     <h3>
+      Notebook Compaq Evo N1020v
+     </h3>
+     <p>
+      Linha de notebooks lan&ccedil;ada no in&iacute;cio dos anos 2000 com processadores Intel Pentium 4 Mobile.
+     </p>
+    </div>
+   </div>
+  </section>
+  <section id="contato">
+   <h2>
+    Contato
+   </h2>
+   <div style="background-color: var(--card-bg); padding: 20px; border-radius: 12px; box-shadow: 0 6px 16px var(--shadow); max-width: 800px; margin: auto;">
+    <p style="font-size: 1.1rem; line-height: 1.6;">
+     <i class="fas fa-envelope" style="color: var(--accent); margin-right: 10px;">
+     </i>
+     Envie d&uacute;vidas ou contribui&ccedil;&otilde;es para:
+    </p>
+    <ul style="list-style: none; padding: 0; margin-top: 15px;">
+     <li>
+      <strong>
+       Yuri Fernandes Silva R&ecirc;go
+      </strong>
+      &ndash;
+      <a href="mailto:yurifsrego@gmail.com">
+       yurifsrego@gmail.com
+      </a>
+     </li>
+     <li>
+      <strong>
+       Felipe Daniel de Amorim Nolasco
+      </strong>
+      &ndash;
+      <a href="mailto:felipe.nolasco@escolar.ifrn.edu.br">
+       felipe.nolasco@escolar.ifrn.edu.br
+      </a>
+     </li>
+     <li>
+      <strong>
+       Pablo Renan da Silva Lins
+      </strong>
+      &ndash;
+      <a href="mailto:pablorenan1946@gmail.com">
+       pablorenan1946@gmail.com
+      </a>
+     </li>
+     <li>
+      <strong>
+       Nicolas Samuel Carlos Melo
+      </strong>
+      &ndash;
+      <a href="mailto:nicolas.s@escolar.ifrn.edu.br">
+       nicolas.s@escolar.ifrn.edu.br
+      </a>
+     </li>
+     <li>
+      <strong>
+       Saulo Vin&iacute;cius Alves Ferreira do Carmo
+      </strong>
+     </li>
+    </ul>
+   </div>
+  </section>
+  <footer>
+   <p>
+    &copy; 2025 Museu Virtual de Tecnologias Antigas.
+   </p>
+  </footer>
+  <button id="topBtn" onclick="topFunction()" title="Voltar ao topo">
+   <i class="fas fa-arrow-up">
+   </i>
+  </button>
+  <script>
+   const darkToggleBtn = document.querySelector(".dark-toggle");
+const darkIcon = document.getElementById("darkIcon");
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+    darkToggleBtn.innerHTML = '<i id="darkIcon" class="fas fa-sun"></i> Modo Claro';
+  }
+});
+
+    }
+    const topBtn = document.getElementById("topBtn");
+    window.onscroll = function () {
+      topBtn.style.display = document.documentElement.scrollTop > 300 ? "block" : "none";
+    };
+    function topFunction() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js">
+  </script>
+  <script>
+   const botoes = document.querySelectorAll(".filtro-btn");
+const itens = document.querySelectorAll(".galeria .item");
+
+botoes.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const filtro = btn.getAttribute("data-filtro");
+    itens.forEach(item => {
+      if (filtro === "Todos" || item.getAttribute("data-categoria") === filtro) {
+        item.style.display = "block";
+      } else {
+        item.style.display = "none";
+      }
+    });
+  });
+});
+
+const lightbox = GLightbox({
+  selector: '.glightbox'
+});
+  </script>
+  <script>
+   function toggleDark() {
+  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.contains("dark");
+  const darkToggleBtn = document.querySelector(".dark-toggle");
+  const darkIcon = document.getElementById("darkIcon");
+  if (darkIcon && darkToggleBtn) {
+    darkIcon.className = isDark ? "fas fa-sun" : "fas fa-moon";
+    darkToggleBtn.innerHTML = isDark
+      ? '<i id="darkIcon" class="fas fa-sun"></i> Modo Claro'
+      : '<i id="darkIcon" class="fas fa-moon"></i> Modo Escuro';
+  }
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+    const darkToggleBtn = document.querySelector(".dark-toggle");
+    if (darkToggleBtn) {
+      darkToggleBtn.innerHTML = '<i id="darkIcon" class="fas fa-sun"></i> Modo Claro';
+    }
+  }
+});
+  </script>
+ </body>
+</html>
